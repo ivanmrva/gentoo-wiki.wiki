@@ -1,23 +1,21 @@
-# Before Installation
-
-## Create bootable Live Ubuntu USB
+# Create bootable Live Ubuntu USB
 
 1. `emerge ddrescue`
 1. `fdisk -l`
    * check for usb device name
 1. `sudo ddrescue ~/Downloads/ubuntu-22.10-desktop-amd64.iso /dev/sda1 --force -D`
 
-## Live Linux OS Installation Prerequisities 
+# Live Linux OS Installation Prerequisities 
 
 1. Make sure current kernel supports dm-crypt
    * https://wiki.gentoo.org/wiki/Dm-crypt#Configuration
 1. Install _cryptsetup_ and _lvm2_ (Ubuntu usually already have this pre-installed)
 
-## Disk Preparation
+# Disk Preparation
 
 * This setup assumes an already present boot EFI partition (currently in use). If setting up a new system, you will need to create this partition too (unencrypted) -> see the Gentoo handbook.
 
-### Encrypt a Partition for Target OS
+## Encrypt a Partition for Target OS
 
 1. Prepare an empty unformatted partition (for example on _/dev/sda10_ or _/dev/nvme0n1p3_)
    * Check for available existing devices/partitions with `fdisk -l`
@@ -27,7 +25,7 @@
 1. Verify created partition:
    * `cryptsetup luksDump /dev/sda10`
 
-### Setup LVM
+## Setup LVM
 
 1. Open the partition ("lvm" is our name, use the previous passphrase)
    * `cryptsetup luksOpen /dev/sda10 lvm`
@@ -53,7 +51,7 @@
 1. Verify LVM setup:
    * `lvdisplay`
 
-## Open LVM volumes after reboot on live USB
+# Open LVM volumes after reboot on live USB
 
 1. `cryptsetup luksOpen /dev/sda10 lvm`
 1. `vgchange -a y`
