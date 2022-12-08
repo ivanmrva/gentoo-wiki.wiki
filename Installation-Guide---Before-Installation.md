@@ -27,7 +27,7 @@
 1. Verify created partition:
    * `cryptsetup luksDump /dev/sda10`
 
-## Setup LVM
+### Setup LVM
 
 1. Open the partition ("lvm" is our name, use the previous passphrase)
    * `cryptsetup luksOpen /dev/sda10 lvm`
