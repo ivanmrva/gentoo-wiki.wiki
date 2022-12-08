@@ -1,4 +1,4 @@
-# Create bootable Live Ubuntu USB
+# Create Bootable Ubuntu USB
 
 1. `emerge ddrescue`
 1. `fdisk -l`
