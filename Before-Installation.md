@@ -44,7 +44,6 @@
    * There is no need to create boot partition on laptops with windows, since it already exists (fat32 file system, EFI + GPT partition table)
 1. Create file systems on the previously created partitions
    * `mkfs.ext4 /dev/mapper/vg0-root`
-   * `mkfs.ext4 /dev/mapper/vg0-home`
    * `mkfs.ext4 /dev/mapper/vg0-data1`
    * `mkfs.ext4 /dev/mapper/vg0-data2`
    * `mkswap /dev/mapper/vg0-swap`
