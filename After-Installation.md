@@ -1,3 +1,7 @@
+# Systemd services on startup
+systemctl --user enable pulseaudio.service pulseaudio.socket
+
+
 # Portage Repository Sync over GIT
 
 1. Create `/etc/portage/repos.conf/gentoo.conf` file with the following content
