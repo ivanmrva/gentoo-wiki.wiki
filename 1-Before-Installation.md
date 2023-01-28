@@ -15,7 +15,7 @@
 
 * This setup assumes an already present boot EFI partition (currently in use). If setting up a new system, you will need to create this partition too (unencrypted) -> see the Gentoo handbook.
 
-## Encrypt a Partition for Target OS
+### Encrypt a Partition for Target OS
 
 1. Prepare an empty unformatted partition (for example on _/dev/sda10_ or _/dev/nvme0n1p3_)
    * Check for available existing devices/partitions with `fdisk -l`
@@ -25,7 +25,7 @@
 1. Verify created partition:
    * `cryptsetup luksDump /dev/sda10`
 
-## Setup LVM
+### Setup LVM
 
 1. Open the partition ("lvm" is our name, use the previous passphrase)
    * `cryptsetup luksOpen /dev/sda10 lvm`
