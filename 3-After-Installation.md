@@ -33,3 +33,7 @@ systemctl --user enable pulseaudio.service pulseaudio.socket
 1. Synchronise the repository tree as usually:
    * `emerge --sync`
 
+# Install custom fonts
+
+1. mkdir -p ~/.local/share/fonts
+1. cp ~/Downloads/*.ttf ~/.local/share/fonts
