@@ -47,17 +47,17 @@
      * Select the latest profile version for deskop + gnome + systemd (e.g. _default/linux/amd64/23.0/desktop/gnome/systemd (stable)_): `eselect profile set 26`
 1. Edit or copy _/etc/portage/make.conf_ file from the previous Gentoo installation, resp. set the following variables:
    * Compilation flags/options:
-      * COMMON_FLAGS="-march=alderlake -O2 -pipe"
+      * `COMMON_FLAGS="-march=alderlake -O2 -pipe"`
       * Use this script to find out CPU architecture: 
          * `gcc -v -E -x c /dev/null -o /dev/null -march=native 2>&1 | grep /cc1 | grep mtune`
       * CPU_FLAGS_X86="aes avx avx2 f16c fma3 mmx mmxext pclmul popcnt rdrand sha sse sse2 sse3 sse4_1 sse4_2 ssse3"
          * Use `cpuid2cpuflags` command to print out the CPU flags for the current architecture
          * Install it if not present with: `emerge cpuid2cpuflags`
    * Enable parallel compilation:
-      * MAKEOPTS="-j16"
+      * `MAKEOPTS="-j16"`
       * Use the number of CPU threads here that can be checked with the command: `nproc`
       * A good choice is the smaller of: the number of threads the CPU has, or the total amount of system RAM divided by 2 GiB (so, e.g. -j16 requires at least 32 GiB RAM)
    * USE flags - configure reasonable global defaults (adapt the list as you install other packages to your needs):
       * First, check the current USE flag list coming from the selected profile with: `emerge --info | grep ^USE`
       * Adapt the list to your needs with:
-         *`USE="-branding -qt5 wayland -X cryptsetup lvm device-mapper cacert"`
+         * `USE="-branding -qt5 wayland -X cryptsetup lvm device-mapper cacert"`
