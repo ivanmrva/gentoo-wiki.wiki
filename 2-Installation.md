@@ -18,10 +18,10 @@
 1. Copy DNS info (to ensure internet is working once chrooted to _/mnt/gentoo_):
    * `cp --dereference /etc/resolv.conf /mnt/gentoo/etc/`
 1. Mount necessary file systems:
-   * `mount --types proc /proc /mnt/gentoo/proc 
-   * `mount --rbind /sys /mnt/gentoo/sys
-   * `mount --make-rslave /mnt/gentoo/sys
-   * `mount --rbind /dev /mnt/gentoo/dev
+   * `mount --types proc /proc /mnt/gentoo/proc`
+   * `mount --rbind /sys /mnt/gentoo/sys`
+   * `mount --make-rslave /mnt/gentoo/sys`
+   * `mount --rbind /dev /mnt/gentoo/dev`
    * `mount --make-rslave /mnt/gentoo/dev`
    * `mount --bind /run /mnt/gentoo/run`
    * `mount --make-slave /mnt/gentoo/run`
@@ -40,16 +40,14 @@
 # Configure Portage
 
 1. Copy/merge _/etc/portage/make.conf_ from the previous system, resp. set the following variables:
-  * Compilation flags/options:
-    * COMMON_FLAGS="-march=alderlake -O2 -pipe"
+   * Compilation flags/options:
+      * COMMON_FLAGS="-march=alderlake -O2 -pipe"
       * Use this script to find out CPU architecture: 
-        * `gcc -v -E -x c /dev/null -o /dev/null -march=native 2>&1 | grep /cc1 | grep mtune`
-    * CPU_FLAGS_X86="aes avx avx2 f16c fma3 mmx mmxext pclmul popcnt rdrand sha sse sse2 sse3 sse4_1 sse4_2 ssse3"
-      * Use `cpuid2cpuflags` command to print out the CPU flags for the current architecture
-  * Enable parallel compilation:
-    * MAKEOPTS="-j16"
+         * `gcc -v -E -x c /dev/null -o /dev/null -march=native 2>&1 | grep /cc1 | grep mtune`
+      * CPU_FLAGS_X86="aes avx avx2 f16c fma3 mmx mmxext pclmul popcnt rdrand sha sse sse2 sse3 sse4_1 sse4_2 ssse3"
+         * Use `cpuid2cpuflags` command to print out the CPU flags for the current architecture
+   * Enable parallel compilation:
+      * MAKEOPTS="-j16"
       * Use the number of CPU threads here. TODO: print number of cpu threads 
   * USE flags - configure reasonable global defaults:
-    * `USE="-branding -qt5 -wayland nautilus vulkan networkmanager xinerama cryptsetup lvm device-mapper cacert apparmor pulseaudio"`
-
-
+      * `USE="-branding -qt5 -wayland nautilus vulkan networkmanager xinerama cryptsetup lvm device-mapper cacert apparmor pulseaudio"`
