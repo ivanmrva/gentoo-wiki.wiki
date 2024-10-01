@@ -35,11 +35,10 @@
 1. Create volume group vg0:
    * `vgcreate vg0 /dev/mapper/lvm`
 1. Create logical volume for _/root_ and other logical partitions (i.e. _/data_, etc.):
-   * `lvcreate -L 50G -n root vg0`
-   * `lvcreate -L 100G -n home vg0`
-   * `lvcreate -L 5G -n swap vg0`
+   * `lvcreate -L 100G -n root vg0`
+   * `lvcreate -L 32G -n swap vg0`
       * Recommended size for swap: Nowadays, having systems with plenty of memory, it may be sufficient to create a swap partition smaller than the available memory. When using hibernation, storing a compressed RAM image inside the swap partition, it's a good idea to have a swap partition with the size of the installed memory.
-   * `lvcreate -l 100G -n data1 vg0`
+   * `lvcreate -L 100G -n data1 vg0`
    * `lvcreate -l 100%FREE -n data2 vg0` (using rest of free space)
    * There is no need to create boot partition on laptops with windows, since it already exists (fat32 file system, EFI + GPT partition table)
 1. Create file systems on the previously created partitions
