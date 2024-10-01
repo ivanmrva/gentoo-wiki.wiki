@@ -39,6 +39,12 @@
 
 # Configure Portage
 
+1. Update Gentoo ebuild repository:
+   * `emerge --sync`
+1. Set system profile:
+  * Get the profile list: `eselect profile list`
+  * Choose the correct profile: 
+     * Select the latest profile version for deskop + gnome + systemd (e.g. _default/linux/amd64/23.0/desktop/gnome/systemd (stable)_): `eselect profile set 26`
 1. Edit or copy _/etc/portage/make.conf_ file from the previous Gentoo installation, resp. set the following variables:
    * Compilation flags/options:
       * COMMON_FLAGS="-march=alderlake -O2 -pipe"
@@ -52,5 +58,6 @@
       * Use the number of CPU threads here that can be checked with the command: `nproc`
       * A good choice is the smaller of: the number of threads the CPU has, or the total amount of system RAM divided by 2 GiB (so, e.g. -j16 requires at least 32 GiB RAM)
    * USE flags - configure reasonable global defaults (adapt the list as you install other packages to your needs):
-      * `USE="-branding -qt5 -wayland nautilus vulkan networkmanager xinerama cryptsetup lvm device-mapper cacert apparmor pulseaudio"`
-
+      * First, check the current USE flag list coming from the selected profile with: `emerge --info | grep ^USE`
+      * Adapt the list to your needs with:
+         *`USE="-branding -qt5 wayland -X cryptsetup lvm device-mapper cacert"`
