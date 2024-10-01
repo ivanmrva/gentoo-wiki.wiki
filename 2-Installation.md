@@ -42,8 +42,8 @@
 1. Update Gentoo ebuild repository:
    * `emerge --sync`
 1. Set system profile:
-  * Get the profile list: `eselect profile list`
-  * Choose the correct profile: 
+   * Get the profile list: `eselect profile list`
+   * Choose the correct profile: 
      * Select the latest profile version for deskop + gnome + systemd (e.g. _default/linux/amd64/23.0/desktop/gnome/systemd (stable)_): `eselect profile set 26`
 1. Edit or copy _/etc/portage/make.conf_ file from the previous Gentoo installation, resp. set the following variables:
    * Compilation flags/options:
