@@ -54,5 +54,6 @@
 To access an encrypted disk from a live USB, execute:
 
 1. `cryptsetup luksOpen /dev/nvme0n1p3 lvm`
+1. `vgscan --cache`
 1. `vgchange -a y`
 
