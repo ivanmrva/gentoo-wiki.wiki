@@ -74,12 +74,14 @@
 1. Set INPUT_DEVICES in _/etc/portage/make.conf_ based on your graphic card (check the X wiki):
    * `INPUT_DEVICES="libinput"`
    * _libunput_ is used by Intel cards and should be portage default, therefore no entry is required.
-   * Verify what portage is using: `INPUT_DEVICES="libinput synaptics`
+   * Verify what portage is using: `portageq envvar INPUT_DEVICES`
 1. Set ACCEPT_LICENSE in _/etc/portage/make.conf_:
    * `ACCEPT_LICENSE="*"` (accepting every license for every package at any version)
+1. Set ACCEPT_KEYWORDS in _/etc/portage/make.conf_:
+   * `ACCEPT_KEYWORDS="~amd64"` (allowing testing packages being installed, not just stable)
 1. Set LINGUAS in _/etc/portage/make.conf_:
-   * LINGUAS="" (setting to empty value, which is different than unset means only installing a default language for each package)
+   * `LINGUAS=""` (setting to empty value, which is different than unset means only installing a default language for each package)
 1. Set EMERGE_DEFAULT_OPTS in _/etc/portage/make.conf_:
-   * EMERGE_DEFAULT_OPTS="--ask --verbose --deep --with-bdeps=y --tree --jobs 16 --load-average 14.4"
+   * `EMERGE_DEFAULT_OPTS="--ask --verbose --deep --with-bdeps=y --tree --jobs 16 --load-average 14.4"`
       * A typical value for _--jobs_ would be equal to the number of processor cores but not more processes than RAM/2GB
       * A rule of thumb for _--load-average_ is to set X.Y=N*0.9 which will limit the load to 90%, thus maintaining system  responsiveness, where N is the number of processor cores
