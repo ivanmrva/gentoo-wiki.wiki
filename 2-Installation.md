@@ -45,19 +45,35 @@
    * Get the profile list: `eselect profile list`
    * Choose the correct profile: 
      * Select the latest profile version for deskop + gnome + systemd (e.g. _default/linux/amd64/23.0/desktop/gnome/systemd (stable)_): `eselect profile set 26`
-1. Edit or copy _/etc/portage/make.conf_ file from the previous Gentoo installation, resp. set the following variables:
-   * Compilation flags/options:
-      * `COMMON_FLAGS="-march=alderlake -O2 -pipe"`
+1. Set compilation flags/option in _/etc/portage/make.conf_ (or copy them from the previous Gentoo installation):
+   * `COMMON_FLAGS="-march=alderlake -O2 -pipe"`
       * Use this script to find out CPU architecture: 
          * `gcc -v -E -x c /dev/null -o /dev/null -march=native 2>&1 | grep /cc1 | grep mtune`
-      * CPU_FLAGS_X86="aes avx avx2 f16c fma3 mmx mmxext pclmul popcnt rdrand sha sse sse2 sse3 sse4_1 sse4_2 ssse3"
-         * Use `cpuid2cpuflags` command to print out the CPU flags for the current architecture
-         * Install it if not present with: `emerge cpuid2cpuflags`
-   * Enable parallel compilation:
-      * `MAKEOPTS="-j16"`
+   * CPU_FLAGS_X86="aes avx avx2 f16c fma3 mmx mmxext pclmul popcnt rdrand sha sse sse2 sse3 sse4_1 sse4_2 ssse3"
+      * Use `cpuid2cpuflags` command to print out the CPU flags for the current architecture
+      * Install it if not present with: `emerge cpuid2cpuflags`
+   * `MAKEOPTS="-j16"` (enables parallel compilation)
       * Use the number of CPU threads here that can be checked with the command: `nproc`
       * A good choice is the smaller of: the number of threads the CPU has, or the total amount of system RAM divided by 2 GiB (so, e.g. -j16 requires at least 32 GiB RAM)
-   * USE flags - configure reasonable global defaults (adapt the list as you install other packages to your needs):
-      * First, check the current USE flag list coming from the selected profile with: `emerge --info | grep ^USE`
-      * Adapt the list to your needs with:
-         * `USE="-branding -qt5 wayland -X cryptsetup lvm device-mapper cacert"`
+1. Set USE flags in _/etc/portage/make.conf_ - configure reasonable global defaults (adapt the list as you install other packages to your needs):
+   * `USE="-branding -qt5 wayland -X vaapi cryptsetup lvm device-mapper cacert"`
+   * First, check the current USE flag list coming from the selected profile with: `emerge --info | grep ^USE` and adapt the list to your needs with. You might want to check Gnome and Wayland documentation first.
+1. Set VIDEO_CARDS in _/etc/portage/make.conf_ based on your graphic card (check the corresponding Wiki doc):
+   * `VIDEO_CARDS="intel"`
+   * Identify your graphic card:
+      * `lspci | grep -i VGA`
+   * New intel graphic cards require a firmware:
+      * `emerge sys-kernel/linux-firmware`
+      * A corresponding firmware binary needs to be afterwards build into a kernel binary (check the Kernel guide).
+   * Enable Vaapi via global use flag and install (TODO: or will it get pulled automatically via use flag?)
+      * `emerge media-libs/libva-intel-media-driver`
+   * Verify once all installed if hardware encoding/decoding is used with:
+     * `emerge x11-apps/igt-gpu-tools`
+     * `intel_gpu_top`
+        * Video BUSY on 0% means that hardware decoding/encoding is not used.
+1. Set INPUT_DEVICES in _/etc/portage/make.conf_ based on your graphic card (check the X wiki):
+   * `INPUT_DEVICES="libinput"`
+   * _libunput_ is used by Intel cards and should be portage default, therefore no entry is required.
+   * Verify what portage is using: `INPUT_DEVICES="libinput synaptics`
+1. Set ACCEPT_LICENSE in _/etc/portage/make.conf_:
+  * `ACCEPT_LICENSE="*"` (accepting every license for every package at any version)
