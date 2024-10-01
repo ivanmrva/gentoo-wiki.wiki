@@ -35,19 +35,22 @@
    * Change primary prompt name: `export PS1="(chroot) ${PS1}"`
 1. Mount boot partition:
    * Create _efi_ directory, if not exist yet: `mkdir /efi`
-   * Check for EFI partition (it should be the fat32 filesystem) and mount it: `mount /dev/sda1 /efi`
+   * Check for EFI partition (it should be the fat32 filesystem, usually the first one on the disk) and mount it: `mount /dev/nvme0n1p1 /efi`
 
 # Configure Portage
 
-1. Copy/merge _/etc/portage/make.conf_ from the previous system, resp. set the following variables:
+1. Edit or copy _/etc/portage/make.conf_ file from the previous Gentoo installation, resp. set the following variables:
    * Compilation flags/options:
       * COMMON_FLAGS="-march=alderlake -O2 -pipe"
       * Use this script to find out CPU architecture: 
          * `gcc -v -E -x c /dev/null -o /dev/null -march=native 2>&1 | grep /cc1 | grep mtune`
       * CPU_FLAGS_X86="aes avx avx2 f16c fma3 mmx mmxext pclmul popcnt rdrand sha sse sse2 sse3 sse4_1 sse4_2 ssse3"
          * Use `cpuid2cpuflags` command to print out the CPU flags for the current architecture
+         * Install it if not present with: `emerge cpuid2cpuflags`
    * Enable parallel compilation:
       * MAKEOPTS="-j16"
-      * Use the number of CPU threads here. TODO: print number of cpu threads 
-  * USE flags - configure reasonable global defaults:
+      * Use the number of CPU threads here that can be checked with the command: `nproc`
+      * A good choice is the smaller of: the number of threads the CPU has, or the total amount of system RAM divided by 2 GiB (so, e.g. -j16 requires at least 32 GiB RAM)
+  * USE flags - configure reasonable global defaults (adapt the list as you install other packages to your needs):
       * `USE="-branding -qt5 -wayland nautilus vulkan networkmanager xinerama cryptsetup lvm device-mapper cacert apparmor pulseaudio"`
+
