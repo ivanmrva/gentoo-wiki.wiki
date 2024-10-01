@@ -21,7 +21,7 @@
    * Check for available existing devices/partitions with `fdisk -l`
 1. Encrypt the selected (empty) partition
    * Might be a good idea to perform a check before to select the best encryption mechanism for the disk: `cryptsetup benchmark`
-   * Encrypt the partition: `cryptsetup -s 512 luksFormat /dev/nvme0n1p3` (use _-c_ to set the cipher based on the benchmark)
+   * Encrypt the partition: `cryptsetup -c aes-xts-plain64 -s 512 luksFormat /dev/nvme0n1p3` (modify _-c_ and _-s_ values according to the benchmark if needed)
    * Provide a passphrase
 1. Verify created partition:
    * `cryptsetup luksDump /dev/nvme0n1p3`
