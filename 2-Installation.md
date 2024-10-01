@@ -13,7 +13,31 @@
    * Unpack the archive:
      * `tar xpvf stage3-*.tar.xz --xattrs-include='*.*' --numeric-owner`
 
-# Portage Configuration
+# Chrooting
+
+1. Copy DNS info (to ensure internet is working once chrooted to _/mnt/gentoo_):
+  * `cp --dereference /etc/resolv.conf /mnt/gentoo/etc/`
+1. Mount necessary file systems:
+  * `mount --types proc /proc /mnt/gentoo/proc 
+  * `mount --rbind /sys /mnt/gentoo/sys
+  * `mount --make-rslave /mnt/gentoo/sys
+  * `mount --rbind /dev /mnt/gentoo/dev
+  * `mount --make-rslave /mnt/gentoo/dev`
+  * `mount --bind /run /mnt/gentoo/run`
+  * `mount --make-slave /mnt/gentoo/run`
+  * If your distribution (Ubuntu Live USB) has _/dev/shm_ being a symbolic link to _/run/shm/_, you need to also execute:
+    * `test -L /dev/shm && rm /dev/shm && mkdir /dev/shm`
+    * `mount --types tmpfs --options nosuid,nodev,noexec shm /dev/shm`
+    * `chmod 1777 /dev/shm /run/shm`
+1. Enter the new environment:
+  * Change the root location: `chroot /mnt/gentoo /bin/bash` 
+  * Reload settings: `source /etc/profile`
+  * Change primary prompt name: `export PS1="(chroot) ${PS1}"`
+1. Mount boot partition:
+  * Create _efi_ directory, if not exist yet: `mkdir /efi`
+  * Check for EFI partition (it should be the fat32 filesystem) and mount it: `mount /dev/sda1 /efi`
+
+# Configure Portage
 
 1. Copy/merge _/etc/portage/make.conf_ from the previous system, resp. set the following variables:
   * Compilation flags/options:
@@ -27,3 +51,5 @@
       * Use the number of CPU threads here. TODO: print number of cpu threads 
   * USE flags - configure reasonable global defaults:
     * `USE="-branding -qt5 -wayland nautilus vulkan networkmanager xinerama cryptsetup lvm device-mapper cacert apparmor pulseaudio"`
+
+
