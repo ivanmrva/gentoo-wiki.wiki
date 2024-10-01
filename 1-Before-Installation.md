@@ -51,6 +51,8 @@
 
 # Open LVM volumes after reboot on live USB
 
+To access an encrypted disk from a live USB, execute:
+
 1. `cryptsetup luksOpen /dev/nvme0n1p3 lvm`
 1. `vgchange -a y`
 
