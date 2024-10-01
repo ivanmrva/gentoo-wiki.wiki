@@ -51,6 +51,6 @@
       * MAKEOPTS="-j16"
       * Use the number of CPU threads here that can be checked with the command: `nproc`
       * A good choice is the smaller of: the number of threads the CPU has, or the total amount of system RAM divided by 2 GiB (so, e.g. -j16 requires at least 32 GiB RAM)
-  * USE flags - configure reasonable global defaults (adapt the list as you install other packages to your needs):
+   * USE flags - configure reasonable global defaults (adapt the list as you install other packages to your needs):
       * `USE="-branding -qt5 -wayland nautilus vulkan networkmanager xinerama cryptsetup lvm device-mapper cacert apparmor pulseaudio"`
 
