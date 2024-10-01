@@ -20,7 +20,8 @@
 1. Prepare an empty unformatted partition (for example on _/dev/sda10_ or _/dev/nvme0n1p3_)
    * Check for available existing devices/partitions with `fdisk -l`
 1. Encrypt the selected (empty) partition
-   * `cryptsetup -s 512 luksFormat /dev/nvme0n1p3`
+   * Might be a good idea to perform a check before to select the best encryption mechanism for the disk: `cryptsetup benchmark`
+   * Encrypt the partition: `cryptsetup -s 512 luksFormat /dev/nvme0n1p3` (use _-c_ to set the cipher based on the benchmark)
    * Provide a passphrase
 1. Verify created partition:
    * `cryptsetup luksDump /dev/nvme0n1p3`
