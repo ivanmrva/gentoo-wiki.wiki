@@ -65,7 +65,7 @@
    * New intel graphic cards require a firmware:
       * `emerge sys-kernel/linux-firmware`
       * A corresponding firmware binary needs to be afterwards build into a kernel binary (check the Kernel guide).
-   * Enable Vaapi via global use flag and install (TODO: or will it get pulled automatically via use flag?)
+   * Enable Vaapi via global use flag and install
       * `emerge media-libs/libva-intel-media-driver`
    * Verify once all installed if hardware encoding/decoding is used with:
      * `emerge x11-apps/igt-gpu-tools`
