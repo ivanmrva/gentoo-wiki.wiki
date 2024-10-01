@@ -20,15 +20,15 @@
 1. Prepare an empty unformatted partition (for example on _/dev/sda10_ or _/dev/nvme0n1p3_)
    * Check for available existing devices/partitions with `fdisk -l`
 1. Encrypt the selected (empty) partition
-   * `cryptsetup -s 512 luksFormat /dev/sda10`
+   * `cryptsetup -s 512 luksFormat /dev/nvme0n1p3`
    * Provide a passphrase
 1. Verify created partition:
-   * `cryptsetup luksDump /dev/sda10`
+   * `cryptsetup luksDump /dev/nvme0n1p3`
 
 ### Setup LVM
 
 1. Open the partition ("lvm" is our name, use the previous passphrase)
-   * `cryptsetup luksOpen /dev/sda10 lvm`
+   * `cryptsetup luksOpen /dev/nvme0n1p3 lvm`
    * When the command finishes successfully, then a new device file called _/dev/mapper/lvm_ will be made available.
 1. create physical volume group
    * `lvm pvcreate /dev/mapper/lvm`
@@ -52,6 +52,6 @@
 
 # Open LVM volumes after reboot on live USB
 
-1. `cryptsetup luksOpen /dev/sda10 lvm`
+1. `cryptsetup luksOpen /dev/nvme0n1p3 lvm`
 1. `vgchange -a y`
 
