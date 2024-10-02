@@ -85,3 +85,34 @@
    * `EMERGE_DEFAULT_OPTS="--ask --verbose --deep --with-bdeps=y --tree --jobs 16 --load-average 14.4"`
       * A typical value for _--jobs_ would be equal to the number of processor cores but not more processes than RAM/2GB
       * A rule of thumb for _--load-average_ is to set X.Y=N*0.9 which will limit the load to 90%, thus maintaining system  responsiveness, where N is the number of processor cores
+
+# Configure Kernel
+
+1. Install firmware:
+   * `emerge sys-kernel/linux-firmware`
+      * required by most graphic cards incl. Intel, but also WIFI, etc.
+      * need firmware binaries need to be build into kernel by configuring the _CONFIG_EXTRA_FIRMWARE_ option
+      * TODO: configuration. check intel guide for graphic as well
+   * `emerge sys-firmware/sof-firmware`
+      * sound driver required by Intel devices
+   * `emerge sys-firmware/intel-microcode`
+      * CPU firmware updates for Intel CPUs
+      * Check https://wiki.gentoo.org/wiki/Intel_microcode
+      * TODO: configuration
+1. Install kernel sources:
+   * `emerge --ask sys-kernel/gentoo-sources`
+1. Set /usr/src/linux symlink to installed kernel:
+   * `eselect kernel list`
+   * `eselect kernel set 1`
+1. Check the PC hardware and what drivers are currently in use on Ubuntu live OS:
+   * `emerge sys-apps/pciutils` (contains _lspci_ utility)
+   * `lspci -k` (displays the HW with kernel drivers in use)
+   * `emerge usbutils` (contains _lsusb_ utility)
+   * `lsusb` (displays more HW info to USB)
+   * `lsmod` (displays currently loaded kernel modules)
+   * TODO: check: A very easy way to manage the kernel is to first install [sys-kernel/gentoo-kernel-bin](https://packages.gentoo.org/packages/sys-kernel/gentoo-kernel-bin) and use the [sys-kernel/modprobed-db](https://packages.gentoo.org/packages/sys-kernel/modprobed-db) to collect information about what the system requires.
+1. Configure kernel:
+   * Copy .config file from previous system or Ubuntu live (found under _/boot/_ directory or use _zcat /proc/config.gz_):
+      * `cp /usr/src/linux/.config /mnt/gentoo/usr/src/linux/.config`
+   * Optionally, run afterwards:
+      * make localmodconfig (creates config based on the currently loaded modules)
