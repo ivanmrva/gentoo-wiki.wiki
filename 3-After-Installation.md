@@ -1,6 +1,13 @@
 # Systemd services on startup
 systemctl --user enable pulseaudio.service pulseaudio.socket
 
+# Verify Kernel configuration
+
+1. Verify microcode is loaded:
+   * `dmesg | grep microcode`
+      * It should contain a message like: _microcode: microcode updated early to revision 0xa4, date = 2010-10-02_
+
+# Fix kernel configuration based on suggestions of installed packages
 
 # Portage Repository Sync over GIT
 
