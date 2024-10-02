@@ -114,5 +114,22 @@
 1. Configure kernel:
    * Copy .config file from previous system or Ubuntu live (found under _/boot/_ directory or use _zcat /proc/config.gz_):
       * `cp /usr/src/linux/.config /mnt/gentoo/usr/src/linux/.config`
-   * Optionally, run afterwards:
-      * make localmodconfig (creates config based on the currently loaded modules)
+   * Or use
+      * `make allmodconfig` (creates config with all modules enabled) 
+      * `make localmodconfig` (creates config based on the currently loaded modules, needs an existing config file as a base)
+      * `make nconfig` (for manual configuration)
+1. Compile kernel and modules:
+   * `make && make modules_install`
+1. Install kernel (to /boot/):
+   * `emerge sys-kernel/installkernel` (this is now required so that make install will create a "versioned" image under /boot during installation)
+   * `make install`
+1. Generate initrams
+   * `emerge genkernel`
+   * `genkernel --luks --lvm initramfs` (required parameters for an encrypted root fs)
+
+# Configure Bootloader
+
+# Reemerge @world
+
+1. Optional: Recompile all packages (@world and @system) with the current portage parameters and against the new kernel configuration:
+   * `emerge -e @world`
