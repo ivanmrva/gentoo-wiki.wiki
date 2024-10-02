@@ -181,7 +181,7 @@
    * Allow booting on an encrypted LUKS + LVM drive by adding `GRUB_CMDLINE_LINUX="dolvm crypt_root=UUID=208eea62-0c82-4dee-8622-72b03c0ac198 crypt_swap=UUID=... root=/dev/mapper/vg0-root init=/lib/systemd/systemd` in _/etc/default/grub_.
       * Get partition UUIDs with `blkid`
 1. Generate the GRUB configuration:
-   * `grub-mkconfig -o /boot/grub/grub.cfg`
+   * `grub-mkconfig -o /efi/EFI/gentoo/grub.cfg`
 
 # User configuration
 
