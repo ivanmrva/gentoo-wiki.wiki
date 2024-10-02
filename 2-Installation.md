@@ -127,7 +127,33 @@
    * `emerge genkernel`
    * `genkernel --luks --lvm initramfs` (required parameters for an encrypted root fs)
 
+# Configure FSTAB
+
+1. Edit _etc/fstab_ with:
+   `UUID=8330-6874					/efi			vfat	umask=0077		0 2`
+   `UUID=501eeb58-907b-405a-91af-77f523c8d92e	none			swap	sw			0 0`
+   `UUID=4384aae9-0956-4c11-a39d-374506d3e09c	/			ext4	defaults,noatime	0 1`
+   `UUID=4eadf208-d701-489c-bf9f-74e90cba9df6	/data1			ext4	defaults,noatime	0 2`
+   `UUID=65cf6a54-d5d7-4a8d-a6eb-e63ae39a15b5	/data2			ext4	defaults,noatime	0 2`
+   `UUID=9adc7927-7432-47b6-b9cb-9a87b757784d       /data3			ext4	defaults,noatime	0 2`
+   `UUID=a8b47f07-4b28-499f-aea0-47e168920f7a	/data4			ext4	defaults,noatime	0 2`
+   `UUID=d470ac2b-8f98-4898-977e-525e56dfaff7	/data5			ext4	defaults,noatime	0 2`
+   `tmpfs	/var/tmp/portage	tmpfs	size=32G,uid=portage,gid=portage,mode=775,nosuid,noatime,nodev	0 0`
+      * get UUIDs with `blkid`
+
 # Configure Bootloader
+
+1. Install grub package:
+   * `emerge sys-boot/grub`
+      * Make sure _GRUB_PLATFORMS="efi-64"_ is enabled. If not execute: `echo 'GRUB_PLATFORMS="efi-64"' >> /etc/portage/make.conf`
+1. Install grub to boot partition:
+   * `grub-install --efi-directory=/efi` (/efi is in this case the previously mounted boot partition)
+      * Set _GRUB_ENABLE_CRYPTODISK=y_ in file _/etc/default/grub_ in case you encounter error: attempt to install to encrypted disk without cryptodisk enabled.
+1. Update the GRUB configuration:
+   * Allow booting on an encrypted LUKS + LVM drive by adding `GRUB_CMDLINE_LINUX="dolvm crypt_root=UUID=208eea62-0c82-4dee-8622-72b03c0ac198 crypt_swap=UUID=... root=/dev/mapper/vg0-root init=/lib/systemd/systemd` in _/etc/default/grub_.
+      * Get partition UUIDs with `blkid`
+1. Generate the GRUB configuration:
+   * `grub-mkconfig -o /boot/grub/grub.cfg`
 
 # Reemerge @world
 
