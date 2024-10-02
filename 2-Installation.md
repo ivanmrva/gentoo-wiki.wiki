@@ -143,6 +143,32 @@
      ```
       * get UUIDs with `blkid`
 
+# Configure Systemd
+
+1. Basic system configuration:
+   * `systemd-machine-id-setup` 
+   * `systemd-firstboot --prompt` 
+   * `systemctl preset-all`
+   * `hostnamectl set-hostname ivmr-laptop`
+   * `localectl set-keymap us`
+   * `localectl set-x11-keymap us`
+   * `localectl set-locale LANG=en_US.utf8`
+   * `timedatectl set-timezone Europe/Zurich`
+1. Enable additional needed services:
+   * `systemctl enable lvm2-monitor.service`
+   * `systemctl enable sshd`
+   * cups? bluetooth? pulseaudio?
+   * `systemctl enable systemd-timesyncd.service` (time synchronization)
+   * power management? thermald
+1. Cryptsetup configuration (TODO: needed?)
+   * Configure in _/etc/crypttab_ file:
+      * crypt-home UUID=c25dd0f3-ecdd-420e-99a8-0ff2eaf3f391 -
+
+# Root user
+
+1. Set root user password:
+   * `passwd`
+
 # Configure Bootloader
 
 1. Install grub package:
@@ -157,7 +183,18 @@
 1. Generate the GRUB configuration:
    * `grub-mkconfig -o /boot/grub/grub.cfg`
 
+# User configuration
+
+1. Add personal user:
+   * useradd -m -G users,wheel,audio,cron,video,usb,systemd-journal,plugdev -s /bin/bash ivmr
+   * passwd ivmr
+1. sudo setup?
+
 # Reemerge @world
 
 1. Optional: Recompile all packages (@world and @system) with the current portage parameters and against the new kernel configuration:
    * `emerge -e @world`
+
+# Install Gnome
+
+# Install other software
