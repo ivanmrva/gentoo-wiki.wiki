@@ -25,6 +25,8 @@
    * `mount --make-rslave /mnt/gentoo/dev`
    * `mount --bind /run /mnt/gentoo/run`
    * `mount --make-slave /mnt/gentoo/run`
+      * or as one command:
+         * `sudo mount --types proc /proc /mnt/gentoo/proc && sudo mount --rbind /sys /mnt/gentoo/sys && sudo mount --make-rslave /mnt/gentoo/sys && sudo mount --rbind /dev /mnt/gentoo/dev && sudo sudo mount --make-rslave /mnt/gentoo/dev && sudo mount --bind /run /mnt/gentoo/run && sudo mount --make-slave /mnt/gentoo/run`
    * If your distribution (Ubuntu Live USB) has _/dev/shm_ being a symbolic link to _/run/shm/_, you need to also execute:
       * `test -L /dev/shm && rm /dev/shm && mkdir /dev/shm`
       * `mount --types tmpfs --options nosuid,nodev,noexec shm /dev/shm`
