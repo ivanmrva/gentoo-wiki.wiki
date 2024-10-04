@@ -1,4 +1,10 @@
+# Allow regular user to execute commands with sudo without password
+
+1. Edit /etc/sudoers und uncomment the following line: `%wheel ALL=(ALL:ALL) NOPASSWD: ALL`
+   * Make sure the user is part of the _wheel_ user group.
+
 # Systemd services on startup
+
 systemctl --user enable pulseaudio.service pulseaudio.socket
 
 # Verify Kernel configuration
