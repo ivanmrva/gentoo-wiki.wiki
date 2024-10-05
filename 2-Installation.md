@@ -199,8 +199,7 @@
 
 # Install Gnome
 
-1. emerge gnome-light
-1. env-update && source /etc/profile
-1. gpasswd -a ivmr plugdev
-1. systemctl enable gdm.service
-
+1. `emerge gnome-light`
+1. `env-update && source /etc/profile`
+1. `gpasswd -a ivmr plugdev`
+1. `systemctl enable gdm.service`
