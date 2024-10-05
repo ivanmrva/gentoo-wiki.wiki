@@ -6,7 +6,7 @@ To access an encrypted disk from a live USB, execute:
 1. `vgscan --cache`
 1. `vgchange -a y`
 
-# Accessing via chroot
+# Chrooting
 
 1. Create a directory for the new Gentoo installation and mount the root LVM volume to it:
    * `mkdir /mnt/gentoo`
@@ -32,5 +32,4 @@ To access an encrypted disk from a live USB, execute:
    * Reload settings: `source /etc/profile`
    * Change primary prompt name: `export PS1="(chroot) ${PS1}"`
 1. Mount boot partition:
-   * Create _efi_ directory, if not exist yet: `mkdir /efi`
-   * Check for EFI partition (it should be the fat32 filesystem, usually the first one on the disk) and mount it: `mount /dev/nvme0n1p1 /efi`
+   * `mount /dev/nvme0n1p1 /boot`
