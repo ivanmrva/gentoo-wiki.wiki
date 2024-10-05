@@ -1,11 +1,13 @@
-# SUDO users
+# SUDO users configuration
 
 1. Edit /etc/sudoers and uncomment the following line: `%wheel ALL=(ALL:ALL) NOPASSWD: ALL`
    * Make sure the user is part of the _wheel_ user group.
 
 # Systemd services on startup
 
-systemctl --user enable pulseaudio.service pulseaudio.socket
+1. Enable useful services to run on startup:
+   * `systemctl --user enable pulseaudio.service pulseaudio.socket`
+   * `systemctl enable bluetooth.service`
 
 # Gnome Configuration
 
@@ -26,14 +28,14 @@ systemctl --user enable pulseaudio.service pulseaudio.socket
 1. Prevent grouping windows when Alt+Tab
    * Keyboard -> Shortcuts -> Switch windows - set to Alt+Tab
 
-
-TODO: alt tab traditional
-
 # Verify Kernel configuration
 
 1. Verify microcode is loaded:
    * `dmesg | grep microcode`
       * It should contain a message like: _microcode: microcode updated early to revision 0xa4, date = 2010-10-02_
+
+1. Loading of Intel Graphic firmware
+
 
 # Fix kernel configuration based on suggestions of installed packages
 
@@ -67,19 +69,4 @@ TODO: alt tab traditional
 1. Before initial sync, remove _/var/db/repos/gentoo/_ directory.
 1. Synchronise the repository tree as usually:
    * `emerge --sync`
-
-# Install custom fonts
-
-1. mkdir -p ~/.local/share/fonts
-1. cp ~/Downloads/*.ttf ~/.local/share/fonts
-
-# Update BIOS (HP Zbook Firefly G9)
-
-1. Check the current BIOS version:
-   * `dmidecode -s bios-version`
-1. Download BIOS installation from HP webpage and extract binaries from **.exe** file:
-   * `7z x -obios-bin ~/Downloads/sp146157.exe`
-1. Copy the correct binary (according to the current version) to the (the path has to match and the file has to be called **firmware.bin**):
-   * `cp /tmp/bios-bin/U70_01070000.bin /boot/EFI/HP/DEVFW/firmware.bin`
-1. Restart, start BIOS menu prompt (ESC/F10) and select **Update BIOS/firmware**.
 
