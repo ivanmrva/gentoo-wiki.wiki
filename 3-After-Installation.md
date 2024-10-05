@@ -28,6 +28,20 @@
 1. Prevent grouping windows when Alt+Tab
    * Keyboard -> Shortcuts -> Switch windows - set to Alt+Tab
 
+# Configure power management
+
+1. Make use of Intel's Linux thermal daemon:
+   * `emerge thermald`
+   * `systemctl enable thermald`
+1. Install TLP:
+   * `emerge sys-power/tlp`
+      * Do not install _laptop-mode-tools_ to prevent conflicts (TLP is an alternative with safe, modern defaults OOTB).
+   * Configure TLP for more consumption savings on battery:
+      * Check https://linrunner.de/tlp/support/optimizing.html
+   * `systemctl enable tlp`
+
+Check also https://wiki.gentoo.org/wiki/Power_management/Guide
+
 # Verify Kernel configuration
 
 1. Verify microcode is loaded:
@@ -35,8 +49,11 @@
       * It should contain a message like: _microcode: microcode updated early to revision 0xa4, date = 2010-10-02_
 1. Verify loading of Intel Graphic firmware
    * dmc, guc, huc
-1. Fix kernel configuration based on suggestions of all installed packages -> check all portage elogs:
-   * `elogv`
+
+# Verify Portage package logs
+
+1. Fix warnings, suggestion or kernel configuration based on the logs of all installed packages:
+   * Check portage logs with `elogv`
 
 # Portage Repository Sync over GIT
 
