@@ -160,10 +160,8 @@
    * `systemctl enable lvm2-monitor.service`
    * `systemctl enable sshd`
    * `systemctl enable systemd-timesyncd.service` (time synchronization)
-   * power management? thermald
-1. Cryptsetup configuration (TODO: needed?)
-   * Configure in _/etc/crypttab_ file:
-      * crypt-home UUID=c25dd0f3-ecdd-420e-99a8-0ff2eaf3f391 -
+
+Note: _/etc/crypttab_ configuration is not required.
 
 # Root user
 
