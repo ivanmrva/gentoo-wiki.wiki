@@ -7,6 +7,8 @@
    * `sudo umount /dev/sdb`
 1. `sudo dd if=~/Downloads/ubuntu.iso of=/dev/sdb bs=4M status=progress oflag=sync`
    * Refer to a whole drive here, not a partition (e.g., _/dev/sdb_ instead of _/dev/sdb1_)
+1. Eject the device:
+   * `sudo eject /dev/sdb`
 
 # Live Linux OS Installation Prerequisites 
 
