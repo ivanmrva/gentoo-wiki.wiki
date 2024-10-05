@@ -36,8 +36,8 @@
    * Reload settings: `source /etc/profile`
    * Change primary prompt name: `export PS1="(chroot) ${PS1}"`
 1. Mount boot partition:
-   * Create _efi_ directory, if not exist yet: `mkdir /efi`
-   * Check for EFI partition (it should be the fat32 filesystem, usually the first one on the disk) and mount it: `mount /dev/nvme0n1p1 /efi`
+   * Create _boot_ directory, if not exist yet: `mkdir /boot`
+   * Check for EFI partition (it should be the fat32 filesystem, usually the first one on the disk) and mount it: `mount /dev/nvme0n1p1 /boot`
 
 # Configure Portage
 
@@ -80,7 +80,7 @@
 1. Set ACCEPT_LICENSE in _/etc/portage/make.conf_:
    * `ACCEPT_LICENSE="*"` (accepting every license for every package at any version)
 1. Set ACCEPT_KEYWORDS in _/etc/portage/make.conf_:
-   * `ACCEPT_KEYWORDS="~amd64"` (allowing testing packages being installed, not just stable)
+   * `ACCEPT_KEYWORDS="~amd64"` (allowing testing packages beeing installed, not just stable)
 1. Set LINGUAS in _/etc/portage/make.conf_:
    * `LINGUAS=""` (setting to empty value, which is different than unset means only installing a default language for each package)
 1. Set EMERGE_DEFAULT_OPTS in _/etc/portage/make.conf_:
@@ -93,8 +93,8 @@
 1. Install firmware:
    * `emerge sys-kernel/linux-firmware`
       * required by most graphic cards incl. Intel, but also WIFI, etc.
-      * need firmware binaries need to be build into kernel by configuring the _CONFIG_EXTRA_FIRMWARE_ option
-      * TODO: configuration. check intel guide for graphic as well
+      * firmware binaries need to be built into kernel by configuring the _CONFIG_EXTRA_FIRMWARE_ option
+      * TODO: configuration. check guide for Intel graphic cards as well
    * `emerge sys-firmware/sof-firmware`
       * sound driver required by Intel devices
    * `emerge sys-firmware/intel-microcode`
@@ -103,7 +103,7 @@
       * TODO: configuration
 1. Install kernel sources:
    * `emerge --ask sys-kernel/gentoo-sources`
-1. Set /usr/src/linux symlink to installed kernel:
+1. Set /usr/src/linux symlink to the installed kernel:
    * `eselect kernel list`
    * `eselect kernel set 1`
 1. Check the PC hardware and what drivers are currently in use on Ubuntu live OS:
@@ -133,12 +133,12 @@
 
 1. Edit _etc/fstab_ with:
    * ```  
-     UUID=8330-6874					/efi			vfat	umask=0077		0 2
+     UUID=8330-6874				/boot			vfat	umask=0077		0 2
      UUID=501eeb58-907b-405a-91af-77f523c8d92e	none			swap	sw			0 0
      UUID=4384aae9-0956-4c11-a39d-374506d3e09c	/			ext4	defaults,noatime	0 1
      UUID=4eadf208-d701-489c-bf9f-74e90cba9df6	/data1			ext4	defaults,noatime	0 2
      UUID=65cf6a54-d5d7-4a8d-a6eb-e63ae39a15b5	/data2			ext4	defaults,noatime	0 2
-     UUID=9adc7927-7432-47b6-b9cb-9a87b757784d       /data3			ext4	defaults,noatime	0 2
+     UUID=9adc7927-7432-47b6-b9cb-9a87b757784d  /data3			ext4	defaults,noatime	0 2
      UUID=a8b47f07-4b28-499f-aea0-47e168920f7a	/data4			ext4	defaults,noatime	0 2
      UUID=d470ac2b-8f98-4898-977e-525e56dfaff7	/data5			ext4	defaults,noatime	0 2
      tmpfs	/var/tmp/portage	tmpfs	size=32G,uid=portage,gid=portage,mode=775,nosuid,noatime,nodev	0 0
@@ -159,7 +159,6 @@
 1. Enable additional needed services:
    * `systemctl enable lvm2-monitor.service`
    * `systemctl enable sshd`
-   * cups? bluetooth? pulseaudio?
    * `systemctl enable systemd-timesyncd.service` (time synchronization)
    * power management? thermald
 1. Cryptsetup configuration (TODO: needed?)
@@ -177,18 +176,19 @@
    * `emerge sys-boot/grub`
       * Make sure _GRUB_PLATFORMS="efi-64"_ is enabled. If not execute: `echo 'GRUB_PLATFORMS="efi-64"' >> /etc/portage/make.conf`
 1. Install grub to boot partition:
-   * `grub-install --efi-directory=/efi` (/efi is in this case the previously mounted boot partition)
-      * Set _GRUB_ENABLE_CRYPTODISK=y_ in file _/etc/default/grub_ in case you encounter error: attempt to install to encrypted disk without cryptodisk enabled.
+   * `grub-install --efi-directory=/boot`
+   * Do not install it to _/efi_ partition (as recommended in Gentoo handbook). This will cause further problems, because Linux kernel is still located under /boot (part of the encrypted disk, e.g. /root partition), so Grub would need to deal first with decrypting the root partition. Moreover, Grub2 doesn't support LUKS2 + argon2id encryption yet.
 1. Update the GRUB configuration:
    * Allow booting on an encrypted LUKS + LVM drive by adding `GRUB_CMDLINE_LINUX="dolvm crypt_root=UUID=208eea62-0c82-4dee-8622-72b03c0ac198 crypt_swap=UUID=... root=/dev/mapper/vg0-root init=/lib/systemd/systemd` in _/etc/default/grub_.
       * Get partition UUIDs with `blkid`
 1. Generate the GRUB configuration:
-   * `grub-mkconfig -o /efi/EFI/gentoo/grub.cfg`
+   * `grub-mkconfig -o /boot/grub/grub.cfg`
+      * This is correct, don't point to to _/boot/EFI/gentoo/_.
 
 # User configuration
 
 1. Add personal user:
-   * useradd -m -G users,wheel,audio,cron,video,usb,systemd-journal,plugdev -s /bin/bash ivmr
+   * useradd -m -G users,wheel,audio,video,usb,systemd-journal -s /bin/bash ivmr
    * passwd ivmr
 1. sudo setup?
 
@@ -199,4 +199,8 @@
 
 # Install Gnome
 
-# Install other software
+1. emerge gnome-light
+1. env-update && source /etc/profile
+1. gpasswd -a ivmr plugdev
+1. systemctl enable gdm.service
+
