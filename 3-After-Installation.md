@@ -7,6 +7,25 @@
 
 systemctl --user enable pulseaudio.service pulseaudio.socket
 
+# Gnome Configuration
+
+1. Open Gnome Settings and change
+   * Displays -> Resolution / Scale
+   * Displays -> Night Light = ON
+   * Sound -> Alert Sound = None
+   * Power -> Show battery percentage
+   * Multitasking -> Fixed number of workspace = 2
+   * Search -> Search Locations -> add custom locations as desired
+      * TODO: where is index stored
+   * Online accounts -> add accounts as desired
+   * Mouse & Touchpad -> Pointer speed
+   * Keyboard -> Input sources -> add Switzerland (German)
+   * System -> Region & Language -> Language = English (US) + Formats = Switzerland (German)
+   * System -> Date & Time -> Automatic Date & Time = ON,  Timezone = Zurich, Time Format = 24h, Week day + Date + seconds + week numbers = ON
+
+
+TODO: alt tab traditional
+
 # Verify Kernel configuration
 
 1. Verify microcode is loaded:
