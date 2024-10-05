@@ -83,6 +83,8 @@
    * `ACCEPT_KEYWORDS="~amd64"` (allowing testing packages beeing installed, not just stable)
 1. Set LINGUAS in _/etc/portage/make.conf_:
    * `LINGUAS=""` (setting to empty value, which is different than unset means only installing a default language for each package)
+1. Save/preserve portage elogs:
+   * `PORTAGE_ELOG_SYSTEM="echo save"` (show messages after emerging and save them too)
 1. Set EMERGE_DEFAULT_OPTS in _/etc/portage/make.conf_:
    * `EMERGE_DEFAULT_OPTS="--ask --verbose --deep --with-bdeps=y --tree --jobs 16 --load-average 14.4"`
       * A typical value for _--jobs_ would be equal to the number of processor cores but not more processes than RAM/2GB
@@ -116,10 +118,14 @@
 1. Configure kernel:
    * Copy .config file from previous system or Ubuntu live (found under _/boot/_ directory or use _zcat /proc/config.gz_):
       * `cp /usr/src/linux/.config /mnt/gentoo/usr/src/linux/.config`
-   * Or use
-      * `make allmodconfig` (creates config with all modules enabled) 
-      * `make localmodconfig` (creates config based on the currently loaded modules, needs an existing config file as a base)
-      * `make nconfig` (for manual configuration)
+   * Or create a new config from:
+      * `make deconfig` (creates a default config for the given architecture, requires a lot of configuration afterwards)
+      * `make allmodconfig` (creates a config with all modules enabled, should work always theoretically, but in practice, it probably won't)    
+   * Afterwards execute one of (choose as you like):
+      * `make olddefconfig` (takes the existing config file as its and applies default values for new entries)
+      * `make oldconfig` (takes the existing config file as its and prompts/ask for new or changed entries)
+      * `make localmodconfig` (creates a config based on the currently loaded modules, needs an existing config file as a base, might not work perfectly)
+      * `make nconfig` (for additional manual configuration)
 1. Compile kernel and modules:
    * `make && make modules_install`
 1. Install kernel (to /boot/):
@@ -163,11 +169,6 @@
 
 Note: _/etc/crypttab_ configuration is not required.
 
-# Root user
-
-1. Set root user password:
-   * `passwd`
-
 # Configure Bootloader
 
 1. Install grub package:
@@ -185,10 +186,11 @@ Note: _/etc/crypttab_ configuration is not required.
 
 # User configuration
 
+1. Set root user password:
+   * `passwd`
 1. Add personal user:
    * useradd -m -G users,wheel,audio,video,usb,systemd-journal -s /bin/bash ivmr
    * passwd ivmr
-1. sudo setup?
 
 # Reemerge @world
 
