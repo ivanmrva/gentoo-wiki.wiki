@@ -1,7 +1,7 @@
 # Install custom fonts
 
-1. mkdir -p ~/.local/share/fonts
-1. cp ~/Downloads/*.ttf ~/.local/share/fonts
+1. `mkdir -p ~/.local/share/fonts`
+1. `cp ~/Downloads/my-custom-fonts/*.ttf ~/.local/share/fonts/`
 
 # Update BIOS (HP Zbook Firefly G9)
 
