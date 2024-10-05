@@ -59,6 +59,7 @@ Check also https://wiki.gentoo.org/wiki/Power_management/Guide
 
 1. Create `/etc/portage/repos.conf/gentoo.conf` file with the following content
 
+```
 `[DEFAULT]`
 `main-repo = gentoo`
 
@@ -81,6 +82,7 @@ Check also https://wiki.gentoo.org/wiki/Power_management/Guide
 `sync-openpgp-key-refresh-retry-delay-mult = 4`
 
 `sync-git-verify-commit-signature = yes`
+```
 
 1. Before initial sync, remove _/var/db/repos/gentoo/_ directory.
 1. Synchronise the repository tree as usual:
