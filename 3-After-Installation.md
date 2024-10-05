@@ -33,11 +33,10 @@
 1. Verify microcode is loaded:
    * `dmesg | grep microcode`
       * It should contain a message like: _microcode: microcode updated early to revision 0xa4, date = 2010-10-02_
-
-1. Loading of Intel Graphic firmware
-
-
-# Fix kernel configuration based on suggestions of installed packages
+1. Verify loading of Intel Graphic firmware
+   * dmc, guc, huc
+1. Fix kernel configuration based on suggestions of all installed packages -> check all portage elogs:
+   * `elogv`
 
 # Portage Repository Sync over GIT
 
@@ -67,6 +66,5 @@
 `sync-git-verify-commit-signature = yes`
 
 1. Before initial sync, remove _/var/db/repos/gentoo/_ directory.
-1. Synchronise the repository tree as usually:
+1. Synchronise the repository tree as usual:
    * `emerge --sync`
-
