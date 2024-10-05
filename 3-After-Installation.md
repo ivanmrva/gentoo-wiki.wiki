@@ -1,6 +1,6 @@
-# Allow regular user to execute commands with sudo without password
+# SUDO users
 
-1. Edit /etc/sudoers und uncomment the following line: `%wheel ALL=(ALL:ALL) NOPASSWD: ALL`
+1. Edit /etc/sudoers and uncomment the following line: `%wheel ALL=(ALL:ALL) NOPASSWD: ALL`
    * Make sure the user is part of the _wheel_ user group.
 
 # Systemd services on startup
@@ -22,6 +22,9 @@ systemctl --user enable pulseaudio.service pulseaudio.socket
    * Keyboard -> Input sources -> add Switzerland (German)
    * System -> Region & Language -> Language = English (US) + Formats = Switzerland (German)
    * System -> Date & Time -> Automatic Date & Time = ON,  Timezone = Zurich, Time Format = 24h, Week day + Date + seconds + week numbers = ON
+
+1. Prevent grouping windows when Alt+Tab
+   * Keyboard -> Shortcuts -> Switch windows - set to Alt+Tab
 
 
 TODO: alt tab traditional
