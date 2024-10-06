@@ -82,6 +82,7 @@
        Blitter    0.00% |                                                                   |      0%      0%
        Video    7.98%
        ```
+TODO: make sure rendering is used in chrome
 
 See also https://wiki.gentoo.org/wiki/VAAPI
 
@@ -111,6 +112,14 @@ Check also https://wiki.gentoo.org/wiki/Power_management/Guide
 
 1. Fix warnings, suggestion or kernel configuration based on the logs of all installed packages:
    * Check portage logs with `elogv`
+
+# modprobed-db
+
+1. `sudo emerge modprobed-db`
+1. `modprobed-db store` (create db and store modules to file)
+1. `systemctl --user enable modprobed-db` (auto-updates to modules file)
+1. Next time use module DB for kernel compilation:
+   * `make LSMOD=$HOME/.config/modprobed.db localmodconfig`
 
 # Portage Repo Sync over GIT
 
