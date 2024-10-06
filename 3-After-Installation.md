@@ -3,6 +3,21 @@
 1. Edit /etc/sudoers and uncomment the following line: `%wheel ALL=(ALL:ALL) NOPASSWD: ALL`
    * Make sure the user is part of the _wheel_ user group.
 
+# Bash history configuration
+
+1. Add to _~/.bashrc_:
+
+   ```
+   # bash history memory size
+   export HISTSIZE=20000
+   # bash history file size
+   export HISTFILESIZE=20000
+   # append history from multiple opened terminals to one file (no overwriting on exit)
+   shopt -s histappend
+   # displays history commands from other terminals in real-time
+   PROMPT_COMMAND="${PROMPT_COMMAND:+$PROMPT_COMMAND$'\n'}history -a; history -c; history -r"
+   ````
+
 # Systemd services on startup
 
 1. Enable useful services to run on startup:
