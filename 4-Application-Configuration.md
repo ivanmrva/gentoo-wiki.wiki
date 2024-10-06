@@ -1,6 +1,6 @@
 # Docker
 
-1 `sudo emerge docker docker-compose`
+1. `sudo emerge docker docker-compose`
 1. `sudo systemctl enable docker.service`
 1. `sudo usermod -aG docker ivmr`
 
