@@ -84,6 +84,7 @@
 1. Set LINGUAS in _/etc/portage/make.conf_:
    * `LINGUAS=""` (setting to empty value, which is different than unset means only installing a default language for each package)
 1. Save/preserve portage elogs:
+   * `PORTAGE_ELOG_CLASSES="warn error info log qa"` (logs everything)
    * `PORTAGE_ELOG_SYSTEM="echo save"` (show messages after emerging and save them too)
 1. Set EMERGE_DEFAULT_OPTS in _/etc/portage/make.conf_:
    * `EMERGE_DEFAULT_OPTS="--ask --verbose --deep --with-bdeps=y --tree --jobs 16 --load-average 14.4"`
