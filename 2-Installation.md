@@ -196,7 +196,8 @@ Note: _/etc/crypttab_ configuration is not required.
 # Reemerge @world
 
 1. Optional: Recompile all packages (@world and @system) with the current portage parameters and against the new kernel configuration:
-   * `emerge -e @world`
+   * `emerge -e --newuse @world`
+   * `emerge --depclean`
 
 # Install Gnome
 
