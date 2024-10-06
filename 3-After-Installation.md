@@ -1,9 +1,9 @@
-# SUDO users configuration
+# SUDO users
 
 1. Edit /etc/sudoers and uncomment the following line: `%wheel ALL=(ALL:ALL) NOPASSWD: ALL`
    * Make sure the user is part of the _wheel_ user group.
 
-# Bash history configuration
+# Bash history
 
 1. Add to _~/.bashrc_:
 
@@ -18,7 +18,7 @@
    PROMPT_COMMAND="${PROMPT_COMMAND:+$PROMPT_COMMAND$'\n'}history -a; history -c; history -r"
    ````
 
-# Systemd services on startup
+# Systemd services
 
 1. Enable useful services to run on startup:
    * `systemctl --user enable pulseaudio.service pulseaudio.socket`
@@ -43,7 +43,49 @@
 1. Prevent grouping windows when Alt+Tab
    * Keyboard -> Shortcuts -> Switch windows - set to Alt+Tab
 
-# Configure power management
+# Intel Graphics: Vaapi 
+
+1. Make sure _/etc/portage/make.conf_ contains the `USE="vaapi"`.
+1. Install vaapi driver for intel cards:
+   * `emerge libva-intel-media-driver`
+1. Verify correct driver usage:
+   * `emerge media-video/libva-utils`
+   * `vainfo`
+      * It should like something like this: 
+          ```
+          vainfo: VA-API version: 0.35 (libva 1.3.1)
+          vainfo: Driver version: Intel i965 driver - 1.3.0
+          vainfo: Supported profile and entrypoints
+          VAProfileMPEG2Simple            :	VAEntrypointVLD
+          VAProfileMPEG2Simple            :	VAEntrypointEncSlice
+          VAProfileMPEG2Main              :	VAEntrypointVLD
+          VAProfileMPEG2Main              :	VAEntrypointEncSlice
+          VAProfileH264ConstrainedBaseline:	VAEntrypointVLD
+          VAProfileH264ConstrainedBaseline:	VAEntrypointEncSlice
+          VAProfileH264Main               :	VAEntrypointVLD
+          VAProfileH264Main               :	VAEntrypointEncSlice
+          VAProfileH264High               :	VAEntrypointVLD
+          VAProfileH264High               :	VAEntrypointEncSlice
+          VAProfileVC1Simple              :	VAEntrypointVLD
+          VAProfileVC1Main                :	VAEntrypointVLD
+          VAProfileVC1Advanced            :	VAEntrypointVLD
+          VAProfileNone                   :	VAEntrypointVideoProc
+          VAProfileJPEGBaseline           :	VAEntrypointVLD
+          ```
+1. Verify HW encoding/decoding is used:
+   * `emerge x11-apps/igt-gpu-tools`
+   * `intel_gpu_top`
+      * Video BUSY should be greater than zero:
+       ```
+       ENGINES     BUSY                                                                        MI_SEMA MI_WAIT
+       Render/3D   23.92% |█████████████████████                                              |      0%      0%
+       Blitter    0.00% |                                                                   |      0%      0%
+       Video    7.98%
+       ```
+
+See also https://wiki.gentoo.org/wiki/VAAPI
+
+# Power Management
 
 1. Make use of Intel's Linux thermal daemon:
    * `emerge thermald`
@@ -70,7 +112,7 @@ Check also https://wiki.gentoo.org/wiki/Power_management/Guide
 1. Fix warnings, suggestion or kernel configuration based on the logs of all installed packages:
    * Check portage logs with `elogv`
 
-# Portage Repository Sync over GIT
+# Portage Repo Sync over GIT
 
 1. Create `/etc/portage/repos.conf/gentoo.conf` file with the following content
 
