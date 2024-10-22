@@ -140,8 +140,8 @@
    * Customize kernel config file via custom snippets:
       * Create a file per one snippet, e.g. `/etc/kernel/config.d/10-firmware.config` with the following content (diff to default config of dist kernel):
         * ```
-           CONFIG_EXTRA_FIRMWARE="intel-ucode/06-9a-03 i915/adlp_dmc_ver2_16.bin i915/adlp_guc_70.1.1.bin i915/tgl_huc_7.9.3.bin"
-CONFIG_EXTRA_FIRMWARE_DIR="/lib/firmware"
+          CONFIG_EXTRA_FIRMWARE="intel-ucode/06-9a-03 i915/adlp_dmc_ver2_16.bin i915/adlp_guc_70.1.1.bin i915/tgl_huc_7.9.3.bin"
+          CONFIG_EXTRA_FIRMWARE_DIR="/lib/firmware"
           ```
    * Compile and install kernel (automatically installs kernel under /boot folder including initrams):
       * emerge gentoo-kernel
