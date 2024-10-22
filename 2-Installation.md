@@ -104,37 +104,49 @@
       * CPU firmware updates for Intel CPUs
       * Check https://wiki.gentoo.org/wiki/Intel_microcode
       * TODO: configuration
-1. Install kernel sources:
-   * `emerge --ask sys-kernel/gentoo-sources`
-1. Set /usr/src/linux symlink to the installed kernel:
-   * `eselect kernel list`
-   * `eselect kernel set 1`
-1. Check the PC hardware and what drivers are currently in use on Ubuntu live OS:
-   * `emerge sys-apps/pciutils` (contains _lspci_ utility)
-   * `lspci -k` (displays the HW with kernel drivers in use)
-   * `emerge usbutils` (contains _lsusb_ utility)
-   * `lsusb` (displays more HW info to USB)
-   * `lsmod` (displays currently loaded kernel modules)
-   * TODO: check: A very easy way to manage the kernel is to first install [sys-kernel/gentoo-kernel-bin](https://packages.gentoo.org/packages/sys-kernel/gentoo-kernel-bin) and use the [sys-kernel/modprobed-db](https://packages.gentoo.org/packages/sys-kernel/modprobed-db) to collect information about what the system requires.
-1. Configure kernel:
-   * Copy .config file from previous system or Ubuntu live (found under _/boot/_ directory or use _zcat /proc/config.gz_):
-      * `cp /usr/src/linux/.config /mnt/gentoo/usr/src/linux/.config`
-   * Or create a new config from:
-      * `make deconfig` (creates a default config for the given architecture, requires a lot of configuration afterwards)
-      * `make allmodconfig` (creates a config with all modules enabled, should work always theoretically, but in practice, it probably won't)    
-   * Afterwards execute one of (choose as you like):
-      * `make olddefconfig` (takes the existing config file as its and applies default values for new entries)
-      * `make oldconfig` (takes the existing config file as its and prompts/ask for new or changed entries)
-      * `make localmodconfig` (creates a config based on the currently loaded modules, needs an existing config file as a base, might not work perfectly)
-      * `make nconfig` (for additional manual configuration)
-1. Compile kernel and modules:
-   * `make && make modules_install`
-1. Install kernel (to /boot/):
-   * `emerge sys-kernel/installkernel` (this is now required so that make install will create a "versioned" image under /boot during installation)
-   * `make install`
-1. Generate initrams
-   * `emerge genkernel`
-   * `genkernel --luks --lvm initramfs` (required parameters for an encrypted root fs)
+1. Option 1: Full manual configuration and compilation:
+   * Install kernel sources:
+      * `emerge --ask sys-kernel/gentoo-sources`
+   * Set /usr/src/linux symlink to the installed kernel:
+      * `eselect kernel list`
+      * `eselect kernel set 1`
+   * Check the PC hardware and what drivers are currently in use on Ubuntu live OS:
+      * `emerge sys-apps/pciutils` (contains _lspci_ utility)
+      * `lspci -k` (displays the HW with kernel drivers in use)
+      * `emerge usbutils` (contains _lsusb_ utility)
+      * `lsusb` (displays more HW info to USB)
+      * `lsmod` (displays currently loaded kernel modules)
+         * TODO: check: A very easy way to manage the kernel is to first install [sys-kernel/gentoo-kernel-bin (https://packages.gentoo.org/packages/sys-kernel/gentoo-kernel-bin) and use the [sys-kernel/modprobed-db (https://packages.gentoo.org/packages/sys-kernel/modprobed-db) to collect information about what the system requires.
+   * Configure kernel:
+      * Copy .config file from previous system or Ubuntu live (found under _/boot/_ directory or use _zcat /proc/config.gz_):
+         * `cp /usr/src/linux/.config /mnt/gentoo/usr/src/linux/.config`
+      * Or create a new config from:
+         * `make deconfig` (creates a default config for the given architecture, requires a lot of configuration afterwards)
+         * `make allmodconfig` (creates a config with all modules enabled, should work always theoretically, but in practice, it probably won't)    
+      * Afterwards execute one of (choose as you like):
+         * `make olddefconfig` (takes the existing config file as its and applies default values for new entries)
+         * `make oldconfig` (takes the existing config file as its and prompts/ask for new or changed entries)
+         * `make localmodconfig` (creates a config based on the currently loaded modules, needs an existing config file as a base, might not work perfectly)
+         * `make nconfig` (for additional manual configuration)
+   * Compile kernel and modules:
+      * `make && make modules_install`
+   * Install kernel (to /boot/):
+      * `emerge sys-kernel/installkernel` (this is now required so that make install will create a "versioned" image under /boot during installation)
+      * `make install`
+   * Generate initrams
+      * `emerge genkernel`
+      * `genkernel --luks --lvm initramfs` (required parameters for an encrypted root fs)
+1. Option 2 (prefered): Gentoo disk kernel installation:
+   * Customize kernel config file via custom snippets:
+      * Create a file per one snippet, e.g. `/etc/kernel/config.d/10-firmware.config` with the following content (diff to default config of dist kernel):
+        * ```
+           CONFIG_EXTRA_FIRMWARE="intel-ucode/06-9a-03 i915/adlp_dmc_ver2_16.bin i915/adlp_guc_70.1.1.bin i915/tgl_huc_7.9.3.bin"
+CONFIG_EXTRA_FIRMWARE_DIR="/lib/firmware"
+          ```
+   * Compile and install kernel (automatically installs kernel under /boot folder including initrams):
+      * emerge gentoo-kernel
+   * Regenerate GRUB configuration (see steps below as well):
+      * `grub-mkconfig -o /boot/grub/grub.cfg`
 
 # Configure FSTAB
 
