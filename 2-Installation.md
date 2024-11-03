@@ -95,15 +95,14 @@
 
 1. Install firmware:
    * `emerge sys-kernel/linux-firmware`
-      * required by most graphic cards incl. Intel, but also WIFI, etc.
-      * firmware binaries need to be built into kernel by configuring the _CONFIG_EXTRA_FIRMWARE_ option
-      * TODO: configuration. check guide for Intel graphic cards as well
+      * Required by most graphic cards incl. Intel, but can be also required for WIFI card to work, etc.
+      * Firmware binaries need to be built into kernel by configuring the _CONFIG_EXTRA_FIRMWARE_ option. Latest Intel firmware is however installed automatically and doesn't any specific firmware configuration in the kernel config file.
+      * Check also https://wiki.gentoo.org/wiki/Intel
    * `emerge sys-firmware/sof-firmware`
       * sound driver required by Intel devices
    * `emerge sys-firmware/intel-microcode`
       * CPU firmware updates for Intel CPUs
       * Check https://wiki.gentoo.org/wiki/Intel_microcode
-      * TODO: configuration
 1. Option 1: Full manual configuration and compilation:
    * Install kernel sources:
       * `emerge --ask sys-kernel/gentoo-sources`
@@ -140,7 +139,7 @@
    * Customize kernel config file via custom snippets:
       * Create a file per one snippet, e.g. `/etc/kernel/config.d/10-firmware.config` with the following content (diff to default config of dist kernel):
         * ```
-          CONFIG_EXTRA_FIRMWARE="intel-ucode/06-9a-03 i915/adlp_dmc_ver2_16.bin i915/adlp_guc_70.1.1.bin i915/tgl_huc_7.9.3.bin"
+          CONFIG_EXTRA_FIRMWARE="intel-ucode/06-9a-03"
           CONFIG_EXTRA_FIRMWARE_DIR="/lib/firmware"
           ```
    * Compile and install kernel (automatically installs kernel under /boot folder including initrams):
