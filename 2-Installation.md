@@ -103,7 +103,7 @@
    * `emerge sys-firmware/intel-microcode`
       * CPU firmware updates for Intel CPUs
       * Check https://wiki.gentoo.org/wiki/Intel_microcode
-1. Option 1: Full manual configuration and compilation:
+1. Option 1: Full manual configuration and compilation (old, not recommended):
    * Install kernel sources:
       * `emerge --ask sys-kernel/gentoo-sources`
    * Set /usr/src/linux symlink to the installed kernel:
@@ -135,7 +135,7 @@
    * Generate initrams
       * `emerge genkernel`
       * `genkernel --luks --lvm initramfs` (required parameters for an encrypted root fs)
-1. Option 2 (prefered): Gentoo disk kernel installation:
+1. Option 2 (preffered): Gentoo disk kernel installation:
    * Customize kernel config file via custom snippets:
       * Create a file per one snippet, e.g. `/etc/kernel/config.d/10-firmware.config` with the following content (diff to default config of dist kernel):
         * ```
@@ -143,7 +143,7 @@
           CONFIG_EXTRA_FIRMWARE_DIR="/lib/firmware"
           ```
    * Compile and install kernel (automatically installs kernel under /boot folder including initrams):
-      * emerge gentoo-kernel
+      * `emerge gentoo-kernel`
    * Regenerate GRUB configuration (see steps below as well):
       * `grub-mkconfig -o /boot/grub/grub.cfg`
 
